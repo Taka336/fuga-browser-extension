@@ -1,6 +1,9 @@
 const FEED_URL = 'https://kanshi.page/works-feed.json'
 const OFFLINE_FEED_URL = './offline-works.json'
 const LAST_WORK_KEY = 'fuga-last-work-id'
+const portraitMedia = window.matchMedia(
+  '(max-width: 1200px) and (max-aspect-ratio: 3/4)',
+)
 
 const elements = {
   artwork: document.querySelector('#artwork'),
@@ -10,6 +13,8 @@ const elements = {
   poem: document.querySelector('#poem'),
   workLink: document.querySelector('#work-link'),
 }
+
+let currentWork
 
 function chooseWork(works, excludedId) {
   const candidates = works.length > 1
@@ -40,6 +45,7 @@ function renderTitle(work) {
 }
 
 function renderWork(work) {
+  currentWork = work
   renderTitle(work)
   elements.author.textContent = work.author
 
@@ -74,11 +80,21 @@ function renderWork(work) {
     return [row]
   }))
 
-  elements.artwork.src = work.image
+  updateArtwork()
   elements.artwork.alt = work.imageAlt
   elements.workLink.href = `https://kanshi.page/works/${encodeURIComponent(work.id)}`
   elements.workLink.hidden = false
   document.title = `${work.title} — 漢詩のひととき`
+}
+
+function updateArtwork() {
+  if (!currentWork) return
+  const image = portraitMedia.matches
+    ? currentWork.portraitImage ?? currentWork.image
+    : currentWork.image
+  if (elements.artwork.getAttribute('src') !== image) {
+    elements.artwork.src = image
+  }
 }
 
 function validateWorksFeed(feed) {
@@ -91,6 +107,10 @@ function validateWorksFeed(feed) {
     && typeof work?.title === 'string'
     && typeof work?.author === 'string'
     && typeof work?.image === 'string'
+    && (
+      work.portraitImage === undefined
+      || (typeof work.portraitImage === 'string' && work.portraitImage.length > 0)
+    )
     && typeof work?.imageAlt === 'string'
     && Array.isArray(work?.lines)
     && work.lines.length > 0
@@ -134,5 +154,7 @@ async function loadWorks() {
   renderWork(work)
   localStorage.setItem(LAST_WORK_KEY, work.id)
 }
+
+portraitMedia.addEventListener('change', updateArtwork)
 
 loadWorks()

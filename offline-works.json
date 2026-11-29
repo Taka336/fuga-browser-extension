@@ -6,6 +6,7 @@
       "title": "春望",
       "author": "杜甫",
       "image": "assets/offline/works/shunbo.webp",
+      "portraitImage": "assets/offline/works/shunbo-mobile.webp",
       "imageAlt": "春の花と草木が生い茂る崩れた城壁のそばを鳥が飛び、遠くに山河が霞む情景",
       "lines": [
         "国破山河在",
@@ -23,6 +24,7 @@
       "title": "鹿柴",
       "author": "王維",
       "image": "assets/offline/works/rokusai.webp",
+      "portraitImage": "assets/offline/works/rokusai-mobile.webp",
       "imageAlt": "深い山林で木々の間から夕日が差し込み、古木の根元や苔むした岩を照らす情景",
       "lines": [
         "空山不見人",
@@ -36,6 +38,7 @@
       "title": "早発白帝城",
       "author": "李白",
       "image": "assets/offline/works/sohatsu-hakuteijo.webp",
+      "portraitImage": "assets/offline/works/sohatsu-hakuteijo-mobile.webp",
       "imageAlt": "朝焼けの雲に包まれた崖上の白帝城を背に小舟が峡谷を下り、木々の間に猿が見える情景",
       "lines": [
         "朝辞白帝彩雲間",
@@ -49,6 +52,7 @@
       "title": "漁翁",
       "author": "柳宗元",
       "image": "assets/offline/works/gyuo.webp",
+      "portraitImage": "assets/offline/works/gyuo-mobile.webp",
       "imageAlt": "朝霧の晴れた湘江を小舟が下り、岩山の上で白雲が流れる情景",
       "lines": [
         "漁翁夜傍西巖宿",
@@ -64,6 +68,7 @@
       "title": "梅花",
       "author": "王安石",
       "image": "assets/offline/works/baika.webp",
+      "portraitImage": "assets/offline/works/baika-mobile.webp",
       "imageAlt": "冷たい空気に包まれた古い白壁の隅で、葉のない梅の枝に白い花がひっそり咲く情景",
       "lines": [
         "牆角数枝梅",
@@ -77,6 +82,7 @@
       "title": "春日",
       "author": "朱熹",
       "image": "assets/offline/works/shunjitsu.webp",
+      "portraitImage": "assets/offline/works/shunjitsu-mobile.webp",
       "imageAlt": "春風の吹く泗水の岸辺に色とりどりの花が咲き、景色が新たに輝く情景",
       "lines": [
         "勝日尋芳泗水浜",
